@@ -1,0 +1,1159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b55">
+<title>Bay White Hookup Agency | International Matchmaking</title>
+
+<style>
+:root{
+--navy:#071b55;
+--blue:#1644a0;
+--gold:#f4c542;
+--white:#fff;
+--ink:#18223b;
+--muted:#718096;
+--bg:#f3f6fc;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--ink)
+}
+header{
+background:linear-gradient(120deg,#071b55,#1644a0);
+color:white;
+padding:17px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:15px
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--gold)}
+button,.btn{
+border:0;
+padding:12px 19px;
+border-radius:7px;
+cursor:pointer;
+font-weight:bold
+}
+button:disabled{opacity:.6;cursor:not-allowed}
+.gold{background:var(--gold);color:#071b55}
+.blue{background:var(--blue);color:white}
+.white{background:white;color:var(--navy)}
+.hero{
+background:linear-gradient(#071b55d9,#071b55ed),
+url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=1500");
+background-size:cover;
+background-position:center;
+text-align:center;
+padding:85px 20px;
+color:white
+}
+.hero h1{font-size:40px;margin:0 0 15px}
+.hero p{
+font-size:17px;
+line-height:1.7;
+max-width:700px;
+margin:auto
+}
+.hero button{margin-top:25px}
+section{padding:35px 5%}
+h2{text-align:center;color:var(--navy)}
+.auth{
+max-width:450px;
+background:white;
+padding:25px;
+margin:35px auto;
+border-radius:13px;
+box-shadow:0 5px 25px #0001
+}
+.auth input:not([type=checkbox]),
+.filters input,.filters select{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #dce2ed;
+border-radius:7px;
+font-size:15px
+}
+.auth button{width:100%;margin-top:10px}
+.auth a{color:var(--blue);cursor:pointer}
+.hidden{display:none!important}
+.note{
+background:#fff7dc;
+padding:12px;
+border-radius:8px;
+font-size:13px;
+line-height:1.6
+}
+.filters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:10px;
+max-width:1000px;
+margin:20px auto
+}
+.stats{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap
+}
+.stat{
+background:white;
+padding:17px 25px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 3px 12px #0001
+}
+.stat strong{
+display:block;
+font-size:25px;
+color:var(--blue)
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+gap:18px
+}
+.profile{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 3px 15px #0001;
+transition:.2s
+}
+.profile:hover{transform:translateY(-4px)}
+.profile img{
+width:100%;
+height:215px;
+object-fit:cover;
+background:#ddd
+}
+.profile-info{padding:13px}
+.profile h3{margin:5px 0;color:var(--navy)}
+.profile p{
+margin:6px 0;
+font-size:13px;
+color:var(--muted)
+}
+.profile button{width:100%;margin-top:10px}
+.tag{
+background:#edf2ff;
+color:var(--blue);
+display:inline-block;
+padding:5px 8px;
+border-radius:5px;
+font-size:11px
+}
+#count{text-align:center;color:var(--muted)}
+footer{
+background:var(--navy);
+color:white;
+text-align:center;
+padding:35px 15px;
+line-height:1.8
+}
+footer a{color:var(--gold)}
+.modal{
+position:fixed;
+inset:0;
+z-index:10;
+background:#000a;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:15px;
+overflow-y:auto
+}
+.modal-box{
+background:white;
+border-radius:13px;
+padding:22px;
+max-width:430px;
+width:100%;
+text-align:center;
+max-height:90vh;
+overflow-y:auto
+}
+.modal-box img{
+width:150px;
+height:150px;
+object-fit:cover;
+border-radius:12px
+}
+.close{
+float:right;
+background:#eee;
+border:0;
+padding:8px 12px;
+cursor:pointer;
+border-radius:5px
+}
+.status{
+font-size:13px;
+color:#1644a0;
+margin-top:12px;
+overflow-wrap:anywhere
+}
+@media(max-width:600px){
+.hero h1{font-size:29px}
+header{justify-content:center;text-align:center}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile img{height:175px}
+.profile-info{padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">BAY WHITE <span>HOOKUP AGENCY</span></div>
+<div>
+<button class="white" id="loginNav" onclick="showAuth()">Sign In</button>
+<button class="gold hidden" id="logoutBtn" onclick="logout()">Sign Out</button>
+</div>
+</header>
+
+<div class="hero">
+<h1>Find Your International Connection</h1>
+<p>
+Discover international matchmaking opportunities.
+Meet people from Africa, Europe, America and across the world.
+Your journey to meaningful connections starts here.
+</p>
+<button class="gold" onclick="showAuth()">JOIN OUR COMMUNITY</button>
+</div>
+
+<!-- AUTHENTICATION -->
+
+<section id="authSection" class="hidden">
+<div class="auth">
+
+<h2 id="authTitle">Create Your Account</h2>
+<p id="authMessage">Join Bay White Hookup Agency today.</p>
+
+<form id="registerForm">
+
+<input id="fullName" placeholder="Full name" required>
+
+<input id="email" type="email"
+placeholder="Email address" required>
+
+<input id="password" type="password"
+placeholder="Password (minimum 6 characters)"
+minlength="6" required>
+
+<label style="font-size:13px">
+<input type="checkbox" id="adultCheck" required>
+I confirm that I am 18 years or older.
+</label>
+
+<button class="blue" type="submit" id="registerButton">
+CREATE ACCOUNT
+</button>
+
+</form>
+
+<form id="loginForm" class="hidden">
+
+<input id="loginEmail" type="email"
+placeholder="Email address" required>
+
+<input id="loginPassword" type="password"
+placeholder="Password" required>
+
+<button class="blue" type="submit" id="loginButton">
+SIGN IN
+</button>
+
+<p><a onclick="resetPassword()">Forgot password?</a></p>
+
+</form>
+
+<p style="text-align:center;font-size:14px">
+<span id="switchText">Already have an account?</span>
+<a id="switchLink" onclick="switchAuth()">Sign in</a>
+</p>
+
+<p id="authStatus" class="status"></p>
+
+<div class="note">
+Your account is protected by Firebase Authentication.
+Please use your own email address.
+</div>
+
+</div>
+</section>
+
+<!-- DIRECTORY -->
+
+<section id="directory" class="hidden">
+
+<h2>Discover Our Members</h2>
+
+<p style="text-align:center">
+Welcome, <strong id="welcomeName">Member</strong>!
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>110</strong>
+Demonstration profiles
+</div>
+
+<div class="stat">
+<strong>66</strong>
+Men
+</div>
+
+<div class="stat">
+<strong>44</strong>
+Women
+</div>
+
+</div>
+
+<div class="note" style="max-width:850px;margin:20px auto">
+<strong>Profile information:</strong>
+These 110 profiles are fictional demonstration profiles.
+Their photographs are illustrative, not verified members.
+Only consenting real members should be presented as actual
+agency members.
+</div>
+
+<div class="filters">
+
+<input id="search"
+placeholder="Search by name or country...">
+
+<select id="genderFilter">
+<option value="All">All genders</option>
+<option value="Male">Men</option>
+<option value="Female">Women</option>
+</select>
+
+<select id="countryFilter">
+<option value="All">All countries</option>
+</select>
+
+</div>
+
+<p id="count"></p>
+
+<div class="grid" id="profilesGrid"></div>
+
+</section>
+
+<!-- PROFILE MODAL -->
+
+<div class="modal hidden" id="profileModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal()">✕</button>
+
+<div id="profileDetails"></div>
+
+</div>
+</div>
+
+<!-- PAYMENT MODAL -->
+
+<div class="modal hidden" id="paymentModal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closePayment()">✕</button>
+
+<h2>Connection Service</h2>
+
+<h1 style="color:#1644a0">$130 USD</h1>
+
+<p id="selectedPerson"></p>
+
+<div class="note">
+The connection service fee is US$130.
+
+Contact our support team on WhatsApp for payment instructions,
+confirmation of the service, and applicable certificate
+eligibility and issuance details.
+</div>
+
+<p style="font-size:13px">
+Before paying, confirm the agency's identity, payment recipient,
+service conditions and refund policy.
+The fee does not guarantee a relationship, marriage, visa,
+or government-issued certificate.
+</p>
+
+<button class="gold"
+style="width:100%"
+onclick="goWhatsApp()">
+CONTINUE TO WHATSAPP
+</button>
+
+<p style="font-size:12px;color:#718096">
+WhatsApp: +254 758 710 210
+</p>
+
+</div>
+</div>
+
+<footer>
+
+<h2 style="color:white">BAY WHITE HOOKUP AGENCY</h2>
+
+<p>International Matchmaking & Connection Services</p>
+
+<p>Worldwide Connections | Professional Support</p>
+
+<p>Support: +254 758 710 210</p>
+
+<p>
+<a href="https://wa.me/254758710210">
+Contact Us on WhatsApp
+</a>
+</p>
+
+<p>
+<a href="#terms">Terms & Conditions</a> |
+<a href="#privacy">Privacy Policy</a>
+</p>
+
+<p id="terms">
+Connection fees cover only services explicitly agreed
+with the agency. They do not guarantee a relationship,
+marriage, visa, or legal certificate.
+</p>
+
+<p id="privacy">
+Personal information and member photographs must be
+collected and used with appropriate consent.
+</p>
+
+<small>
+© 2026 Bay White Hookup Agency. All rights reserved.
+</small>
+
+</footer>
+
+<script type="module">
+
+// =====================================
+// FIREBASE IMPORTS
+// =====================================
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendEmailVerification,
+sendPasswordResetEmail,
+signOut,
+onAuthStateChanged,
+updateProfile
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+getAnalytics,
+isSupported
+}
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+
+// =====================================
+// YOUR FIREBASE CONFIGURATION
+// =====================================
+
+const firebaseConfig = {
+apiKey: "AIzaSyDp-ul46SycHWM7onzkatUACb19ciEvKu0",
+authDomain: "bay-white-hookup-agency-a7e92.firebaseapp.com",
+projectId: "bay-white-hookup-agency-a7e92",
+storageBucket: "bay-white-hookup-agency-a7e92.firebasestorage.app",
+messagingSenderId: "670891805548",
+appId: "1:670891805548:web:23f359099fc0b8eca18149",
+measurementId: "G-PSQ28HEZED"
+};
+
+// INITIALIZE FIREBASE ONCE
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// INITIALIZE ANALYTICS WHEN SUPPORTED
+
+isSupported().then(supported => {
+if(supported){
+getAnalytics(app);
+}
+}).catch(error => {
+console.log("Analytics unavailable:",error);
+});
+
+// =====================================
+// GLOBAL VARIABLES
+// =====================================
+
+let currentUser = null;
+let chosenProfile = null;
+
+// =====================================
+// COUNTRIES
+// =====================================
+
+const countries = [
+"United States","United Kingdom","Canada","Germany",
+"France","Italy","Spain","Netherlands","Sweden",
+"Norway","Denmark","Switzerland","Ireland","Belgium",
+"Portugal","Poland","Australia","New Zealand",
+"Austria","Finland","Greece","Romania","Czech Republic",
+"South Africa","Kenya","Uganda","Tanzania","Nigeria",
+"Ghana","Zimbabwe","Zambia","Botswana","Rwanda",
+"Egypt","Morocco","Ethiopia","Senegal","Cameroon",
+"Japan","South Korea","India","Brazil","Mexico",
+"Argentina","Colombia","Turkey","United Arab Emirates",
+"Saudi Arabia","Thailand","Philippines","Singapore"
+];
+
+// =====================================
+// PROFILE NAMES
+// =====================================
+
+const maleFirst = [
+"James","Daniel","Michael","David","John","Robert",
+"William","Thomas","George","Edward","Alexander",
+"Oliver","Harry","Jack","Henry","Benjamin","Lucas",
+"Ethan","Noah","Liam","Ryan","Adam","Samuel",
+"Matthew","Joseph","Christopher","Andrew","Nathan",
+"Peter","Charles","Anthony","Kevin","Brian","Mark",
+"Paul","Richard","Jason","Eric","Justin","Aaron",
+"Dylan","Leo","Oscar","Felix","Sebastian","Arthur",
+"Gabriel","Louis","Julian","Isaac","Theo","Max",
+"Patrick","Simon","Adrian","Victor","Dominic",
+"Caleb","Elliot","Martin","Philip","Frederick",
+"Hugo","Leon","Elias"
+];
+
+const femaleFirst = [
+"Emma","Olivia","Sophia","Amelia","Isabella",
+"Charlotte","Mia","Grace","Emily","Ava",
+"Victoria","Ella","Chloe","Lily","Zoe",
+"Hannah","Sarah","Anna","Lucy","Elizabeth",
+"Jessica","Megan","Alice","Sophie","Natalie",
+"Clara","Julia","Eva","Rose","Maria",
+"Aisha","Fatima","Zara","Nia","Ama",
+"Lerato","Thandi","Faith","Michelle","Rebecca",
+"Esther","Naomi","Maya","Leah"
+];
+
+const surnames = [
+"Smith","Johnson","Williams","Brown","Jones",
+"Miller","Wilson","Taylor","Anderson","Thomas",
+"Jackson","White","Harris","Martin","Thompson",
+"Garcia","Robinson","Clark","Lewis","Walker",
+"Hall","Allen","Young","King","Wright",
+"Scott","Green","Baker","Adams","Nelson",
+"Carter","Mitchell","Turner","Parker","Collins",
+"Edwards","Stewart","Morris","Murphy","Cook",
+"Morgan","Cooper","Bell","Bailey","Richardson"
+];
+
+// =====================================
+// CREATE 110 DEMONSTRATION PROFILES
+// =====================================
+
+const profiles = [];
+
+function addProfiles(gender,firstNames,total,photoGender){
+
+for(let i=0;i<total;i++){
+
+const country =
+countries[(i*7+(gender==="Female"?9:0))%countries.length];
+
+const first =
+firstNames[i%firstNames.length];
+
+const surname =
+surnames[(i*3+2)%surnames.length];
+
+profiles.push({
+
+id:profiles.length+1,
+
+name:first+" "+surname,
+
+gender:gender,
+
+age:22+(i%23),
+
+country:country,
+
+city:"International member",
+
+photo:
+"https://randomuser.me/api/portraits/"+
+photoGender+"/"+((i%99)+1)+".jpg",
+
+bio:
+"Fictional demonstration profile. This sample biography demonstrates how member profiles will appear.",
+
+interests:[
+"Travel","Music","Culture","Friendship"
+],
+
+verified:false
+
+});
+
+}
+
+}
+
+addProfiles("Male",maleFirst,66,"men");
+addProfiles("Female",femaleFirst,44,"women");
+
+// =====================================
+// SHOW AUTHENTICATION
+// =====================================
+
+window.showAuth = function(){
+
+document.getElementById("authSection")
+.classList.remove("hidden");
+
+document.getElementById("authSection")
+.scrollIntoView({behavior:"smooth"});
+
+};
+
+// =====================================
+// SWITCH LOGIN / REGISTER
+// =====================================
+
+window.switchAuth = function(){
+
+const register =
+document.getElementById("registerForm");
+
+const login =
+document.getElementById("loginForm");
+
+const isRegister =
+!register.classList.contains("hidden");
+
+register.classList.toggle("hidden");
+login.classList.toggle("hidden");
+
+document.getElementById("authTitle").textContent =
+isRegister ? "Sign In" : "Create Your Account";
+
+document.getElementById("switchText").textContent =
+isRegister ? "New to Bay White?" : "Already have an account?";
+
+document.getElementById("switchLink").textContent =
+isRegister ? "Create account" : "Sign in";
+
+document.getElementById("authStatus").textContent = "";
+
+};
+
+// =====================================
+// REGISTER ACCOUNT
+// =====================================
+
+document.getElementById("registerForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button =
+document.getElementById("registerButton");
+
+const status =
+document.getElementById("authStatus");
+
+const name =
+document.getElementById("fullName").value.trim();
+
+const email =
+document.getElementById("email").value.trim();
+
+const password =
+document.getElementById("password").value;
+
+if(!document.getElementById("adultCheck").checked){
+
+status.textContent =
+"You must confirm that you are 18 or older.";
+
+return;
+
+}
+
+if(name.length<2){
+
+status.textContent="Please enter your full name.";
+
+return;
+
+}
+
+button.disabled=true;
+button.textContent="CREATING ACCOUNT...";
+
+try{
+
+const result =
+await createUserWithEmailAndPassword(
+auth,email,password
+);
+
+await updateProfile(result.user,{
+displayName:name
+});
+
+await sendEmailVerification(result.user);
+
+await signOut(auth);
+
+status.textContent =
+"Account created successfully! Check your email and verify your address before signing in.";
+
+document.getElementById("registerForm").reset();
+
+switchAuth();
+
+status.textContent =
+"Registration successful. Please verify your email, then sign in.";
+
+}catch(error){
+
+status.textContent=error.message;
+
+}finally{
+
+button.disabled=false;
+button.textContent="CREATE ACCOUNT";
+
+}
+
+});
+
+// =====================================
+// SIGN IN
+// =====================================
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button =
+document.getElementById("loginButton");
+
+const email =
+document.getElementById("loginEmail").value.trim();
+
+const password =
+document.getElementById("loginPassword").value;
+
+const status =
+document.getElementById("authStatus");
+
+button.disabled=true;
+button.textContent="SIGNING IN...";
+
+try{
+
+const result =
+await signInWithEmailAndPassword(
+auth,email,password
+);
+
+if(!result.user.emailVerified){
+
+await signOut(auth);
+
+status.textContent =
+"Please verify your email before accessing the directory.";
+
+return;
+
+}
+
+}catch(error){
+
+status.textContent=error.message;
+
+}finally{
+
+button.disabled=false;
+button.textContent="SIGN IN";
+
+}
+
+});
+
+// =====================================
+// FORGOT PASSWORD
+// =====================================
+
+window.resetPassword = async function(){
+
+const email =
+document.getElementById("loginEmail").value.trim();
+
+const status =
+document.getElementById("authStatus");
+
+if(!email){
+
+status.textContent =
+"Please enter your email address first.";
+
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+status.textContent =
+"Password reset email sent. Check your inbox.";
+
+}catch(error){
+
+status.textContent=error.message;
+
+}
+
+};
+
+// =====================================
+// AUTHENTICATION STATE
+// =====================================
+
+onAuthStateChanged(auth,user=>{
+
+currentUser=user;
+
+const loggedIn =
+!!user && user.emailVerified;
+
+document.getElementById("directory")
+.classList.toggle("hidden",!loggedIn);
+
+document.getElementById("authSection")
+.classList.toggle("hidden",loggedIn);
+
+document.getElementById("logoutBtn")
+.classList.toggle("hidden",!loggedIn);
+
+document.getElementById("loginNav")
+.classList.toggle("hidden",loggedIn);
+
+if(loggedIn){
+
+document.getElementById("welcomeName")
+.textContent=user.displayName || user.email;
+
+renderProfiles();
+
+}
+
+});
+
+// =====================================
+// COUNTRY FILTER
+// =====================================
+
+countries.forEach(country=>{
+
+const option=document.createElement("option");
+
+option.value=country;
+option.textContent=country;
+
+document.getElementById("countryFilter")
+.appendChild(option);
+
+});
+
+// =====================================
+// DISPLAY PROFILES
+// =====================================
+
+function renderProfiles(){
+
+const grid =
+document.getElementById("profilesGrid");
+
+const search =
+document.getElementById("search").value.toLowerCase();
+
+const gender =
+document.getElementById("genderFilter").value;
+
+const country =
+document.getElementById("countryFilter").value;
+
+const filtered=profiles.filter(p=>{
+
+return (
+
+(gender==="All" || p.gender===gender) &&
+
+(country==="All" || p.country===country) &&
+
+(
+p.name.toLowerCase().includes(search) ||
+p.country.toLowerCase().includes(search)
+)
+
+);
+
+});
+
+document.getElementById("count").textContent =
+filtered.length+" demonstration profiles found";
+
+grid.innerHTML="";
+
+filtered.forEach(p=>{
+
+const card=document.createElement("div");
+card.className="profile";
+
+const img=document.createElement("img");
+
+img.src=p.photo;
+img.alt="Illustrative fictional profile";
+img.loading="lazy";
+
+img.onerror=function(){
+this.onerror=null;
+this.src="https://placehold.co/400x400?text=Profile";
+};
+
+const info=document.createElement("div");
+info.className="profile-info";
+
+const name=document.createElement("h3");
+name.textContent=p.name;
+
+const age=document.createElement("p");
+age.textContent=p.age+" years old";
+
+const location=document.createElement("p");
+location.textContent="📍 "+p.country;
+
+const label=document.createElement("span");
+label.className="tag";
+label.textContent="Fictional demonstration";
+
+const btn=document.createElement("button");
+btn.className="btn blue";
+btn.textContent="View Profile";
+
+btn.onclick=function(){
+openProfile(p.id);
+};
+
+info.append(name,age,location,label,btn);
+
+card.append(img,info);
+
+grid.appendChild(card);
+
+});
+
+}
+
+// =====================================
+// FILTER EVENTS
+// =====================================
+
+document.getElementById("search")
+.addEventListener("input",renderProfiles);
+
+document.getElementById("genderFilter")
+.addEventListener("change",renderProfiles);
+
+document.getElementById("countryFilter")
+.addEventListener("change",renderProfiles);
+
+// =====================================
+// OPEN PROFILE
+// =====================================
+
+window.openProfile=function(id){
+
+if(!currentUser || !currentUser.emailVerified){
+
+alert("Please sign in first.");
+
+return;
+
+}
+
+chosenProfile =
+profiles.find(p=>p.id===id);
+
+if(!chosenProfile)return;
+
+const container =
+document.getElementById("profileDetails");
+
+container.innerHTML="";
+
+const p=chosenProfile;
+
+const img=document.createElement("img");
+img.src=p.photo;
+img.alt="Illustrative profile";
+
+const heading=document.createElement("h2");
+heading.textContent=p.name;
+
+const details=document.createElement("p");
+
+details.textContent =
+p.age+" years old | "+p.gender+" | "+p.country;
+
+const bio=document.createElement("p");
+bio.textContent=p.bio;
+
+const interests=document.createElement("p");
+
+interests.textContent =
+"Interests: "+p.interests.join(", ");
+
+const notice=document.createElement("p");
+
+notice.textContent =
+"Fictional demonstration profile – not a real member.";
+
+const button=document.createElement("button");
+
+button.className="btn gold";
+button.style.width="100%";
+button.textContent="VIEW CONNECTION FEE – $130";
+
+button.onclick=openPayment;
+
+container.append(
+img,
+heading,
+details,
+bio,
+interests,
+notice,
+button
+);
+
+document.getElementById("profileModal")
+.classList.remove("hidden");
+
+};
+
+// =====================================
+// CLOSE PROFILE
+// =====================================
+
+window.closeModal=function(){
+
+document.getElementById("profileModal")
+.classList.add("hidden");
+
+};
+
+// =====================================
+// PAYMENT INFORMATION
+// =====================================
+
+window.openPayment=function(){
+
+if(!chosenProfile)return;
+
+document.getElementById("profileModal")
+.classList.add("hidden");
+
+document.getElementById("selectedPerson")
+.textContent =
+"Selected profile: "+chosenProfile.name+
+" ("+chosenProfile.country+")";
+
+document.getElementById("paymentModal")
+.classList.remove("hidden");
+
+};
+
+window.closePayment=function(){
+
+document.getElementById("paymentModal")
+.classList.add("hidden");
+
+};
+
+// =====================================
+// WHATSAPP PAYMENT DETAILS
+// =====================================
+
+window.goWhatsApp=function(){
+
+if(!chosenProfile)return;
+
+const message =
+"Hello Bay White Hookup Agency. I would like information about the US$130 connection service. Selected profile: "+
+chosenProfile.name+
+" ("+chosenProfile.country+
+"). Please provide payment instructions, service terms, refund policy and certificate eligibility details.";
+
+const url =
+"https://wa.me/254758710210?text="+
+encodeURIComponent(message);
+
+window.open(url,"_blank","noopener,noreferrer");
+
+};
+
+// =====================================
+// LOG OUT
+// =====================================
+
+window.logout=async function(){
+
+try{
+
+await signOut(auth);
+
+document.getElementById("authStatus")
+.textContent="You have signed out successfully.";
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
